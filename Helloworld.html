@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OpenAPI 3.1.1 Overview</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2563eb;
+      margin-top: 0;
+    }
+
+    pre {
+      background: #111827;
+      color: #d1fae5;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 8px;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    ul {
+      line-height: 1.8;
+    }
+
+    .highlight {
+      background: #e0f2fe;
+      padding: 10px;
+      border-left: 5px solid #0284c7;
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0f172a;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>OpenAPI 3.1.1 - Complete Overview</h1>
+  <p>Single Page Documentation</p>
+</header>
+
+<div class="container">
+
+  <!-- Introduction -->
+  <div class="card">
+    <h2>1. Introduction</h2>
+    <p>
+      OpenAPI Specification (OAS) is a standard way to describe REST APIs.
+      It helps both humans and machines understand APIs consistently.
+    </p>
+
+    <div class="highlight">
+      OpenAPI = Structured blueprint of an API
+    </div>
+  </div>
+
+  <!-- Definitions -->
+  <div class="card">
+    <h2>2. Definitions</h2>
+
+    <ul>
+      <li><b>API</b> → Interface between systems</li>
+      <li><b>Endpoint</b> → Specific API URL</li>
+      <li><b>Request</b> → Data sent to server</li>
+      <li><b>Response</b> → Data returned from server</li>
+      <li><b>Schema</b> → Structure of data</li>
+      <li><b>Operation</b> → HTTP action like GET/POST</li>
+    </ul>
+  </div>
+
+  <!-- Versions -->
+  <div class="card">
+    <h2>3. Versions</h2>
+
+    <p>
+      OpenAPI versions define specification rules.
+      Current version example:
+    </p>
+
+    <pre><code>openapi: 3.1.1</code></pre>
+
+    <p>
+      Ensures backward compatibility and tool consistency.
+    </p>
+  </div>
+
+  <!-- Format -->
+  <div class="card">
+    <h2>4. Format</h2>
+
+    <p>
+      OpenAPI files are written in:
+    </p>
+
+    <ul>
+      <li>YAML</li>
+      <li>JSON</li>
+    </ul>
+
+    <h3>YAML Example</h3>
+
+    <pre><code>openapi: 3.1.1
+
+info:
+  title: User API
+  version: 1.0.0</code></pre>
+  </div>
+
+  <!-- Structure -->
+  <div class="card">
+    <h2>5. OpenAPI Description Structure</h2>
+
+    <ul>
+      <li><b>info</b> → API metadata</li>
+      <li><b>paths</b> → API endpoints</li>
+      <li><b>components</b> → Reusable schemas</li>
+      <li><b>security</b> → Authentication rules</li>
+    </ul>
+
+    <pre><code>paths:
+  /users:
+    get:
+      summary: Get Users</code></pre>
+  </div>
+
+  <!-- Rich Text -->
+  <div class="card">
+    <h2>6. Rich Text Formatting</h2>
+
+    <p>
+      Supports Markdown formatting inside descriptions.
+    </p>
+
+    <pre><code>description: |
+  ## User API
+  - Create users
+  - Delete users</code></pre>
+  </div>
+
+  <!-- Relative References -->
+  <div class="card">
+    <h2>7. Relative References</h2>
+
+    <p>
+      Allows internal linking inside the specification.
+    </p>
+
+    <pre><code>$ref: '#/components/schemas/User'</code></pre>
+  </div>
+
+  <!-- Description URIs -->
+  <div class="card">
+    <h2>8. Description URIs</h2>
+
+    <p>
+      Allows external documentation links.
+    </p>
+
+    <pre><code>externalDocs:
+  url: https://example.com/docs</code></pre>
+  </div>
+
+  <!-- Schema -->
+  <div class="card">
+    <h2>9. Schema</h2>
+
+    <p>
+      Defines request and response data structures.
+    </p>
+
+    <pre><code>User:
+  type: object
+  properties:
+    id:
+      type: integer
+    name:
+      type: string</code></pre>
+  </div>
+
+  <!-- Extensions -->
+  <div class="card">
+    <h2>10. Specification Extensions</h2>
+
+    <p>
+      Custom fields using x- prefix.
+    </p>
+
+    <pre><code>x-team-owner: backend-team
+x-rate-limit: 1000</code></pre>
+  </div>
+
+  <!-- Security -->
+  <div class="card">
+    <h2>11. Security Filtering</h2>
+
+    <p>
+      Defines authentication and authorization rules.
+    </p>
+
+    <pre><code>security:
+  - bearerAuth: []</code></pre>
+  </div>
+
+  <!-- Security Considerations -->
+  <div class="card">
+    <h2>12. Security Considerations</h2>
+
+    <ul>
+      <li>Use HTTPS</li>
+      <li>Protect API keys</li>
+      <li>Validate input</li>
+      <li>Use OAuth/JWT</li>
+      <li>Avoid exposing sensitive data</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  OpenAPI 3.1.1 Documentation Page
+</footer>
+
+</body>
+</html>
